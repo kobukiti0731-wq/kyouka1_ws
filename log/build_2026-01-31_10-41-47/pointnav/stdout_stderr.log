@@ -1,0 +1,28 @@
+running egg_info
+writing ../../build/pointnav/pointnav.egg-info/PKG-INFO
+writing dependency_links to ../../build/pointnav/pointnav.egg-info/dependency_links.txt
+writing entry points to ../../build/pointnav/pointnav.egg-info/entry_points.txt
+writing requirements to ../../build/pointnav/pointnav.egg-info/requires.txt
+writing top-level names to ../../build/pointnav/pointnav.egg-info/top_level.txt
+reading manifest file '../../build/pointnav/pointnav.egg-info/SOURCES.txt'
+writing manifest file '../../build/pointnav/pointnav.egg-info/SOURCES.txt'
+running build
+running build_py
+copying pointnav/eval.py -> /home/user/kyouka1_ws/build/pointnav/build/lib/pointnav
+copying pointnav/train.py -> /home/user/kyouka1_ws/build/pointnav/build/lib/pointnav
+running install
+running install_lib
+copying /home/user/kyouka1_ws/build/pointnav/build/lib/pointnav/eval.py -> /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav
+copying /home/user/kyouka1_ws/build/pointnav/build/lib/pointnav/train.py -> /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav
+byte-compiling /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav/eval.py to eval.cpython-310.pyc
+byte-compiling /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav/train.py to train.cpython-310.pyc
+running install_data
+copying launch/train.launch.py -> /home/user/kyouka1_ws/install/pointnav/share/pointnav/launch
+copying launch/eval.launch.py -> /home/user/kyouka1_ws/install/pointnav/share/pointnav/launch
+running install_egg_info
+removing '/home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav-0.0.1-py3.10.egg-info' (and everything under it)
+Copying ../../build/pointnav/pointnav.egg-info to /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav-0.0.1-py3.10.egg-info
+running install_scripts
+Installing pointnav_eval script to /home/user/kyouka1_ws/install/pointnav/lib/pointnav
+Installing pointnav_train script to /home/user/kyouka1_ws/install/pointnav/lib/pointnav
+writing list of installed files to '/home/user/kyouka1_ws/build/pointnav/install.log'

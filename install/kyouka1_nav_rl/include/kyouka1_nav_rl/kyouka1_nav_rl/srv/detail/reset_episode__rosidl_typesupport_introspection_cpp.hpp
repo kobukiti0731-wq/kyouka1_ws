@@ -1,0 +1,1 @@
+/home/user/kyouka1_ws/build/kyouka1_nav_rl/rosidl_typesupport_introspection_cpp/kyouka1_nav_rl/srv/detail/reset_episode__rosidl_typesupport_introspection_cpp.hpp

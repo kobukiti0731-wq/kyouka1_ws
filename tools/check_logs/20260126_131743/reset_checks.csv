@@ -1,0 +1,11 @@
+reset_id,ok_reset,message,obs_len,has_nan,has_inf,dg,min_scan,step
+1,False,reset service unavailable,0,False,False,0.0,0.0,0
+2,False,reset service unavailable,0,False,False,0.0,0.0,0
+3,False,reset service unavailable,0,False,False,0.0,0.0,0
+4,False,reset service unavailable,0,False,False,0.0,0.0,0
+5,False,reset service unavailable,0,False,False,0.0,0.0,0
+6,False,reset service unavailable,0,False,False,0.0,0.0,0
+7,False,reset service unavailable,0,False,False,0.0,0.0,0
+8,False,reset service unavailable,0,False,False,0.0,0.0,0
+9,False,reset service unavailable,0,False,False,0.0,0.0,0
+10,False,reset service unavailable,0,False,False,0.0,0.0,0

@@ -1,0 +1,6 @@
+run_id=run_001
+seed=123
+episodes=20
+success_rate=0.100
+avg_return=-3.15
+avg_length=185.00

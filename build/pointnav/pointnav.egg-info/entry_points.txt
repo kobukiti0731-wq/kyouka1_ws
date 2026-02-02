@@ -1,0 +1,4 @@
+[console_scripts]
+pointnav_eval = pointnav.eval:main
+pointnav_train = pointnav.train:main
+

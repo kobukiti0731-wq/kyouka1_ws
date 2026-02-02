@@ -1,0 +1,6 @@
+Invoking command in '/home/user/kyouka1_ws/build/kyouka1_nav_rl': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/user/kyouka1_ws/src/kyouka1_nav_rl -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/user/kyouka1_ws/install/kyouka1_nav_rl
+Invoked command in '/home/user/kyouka1_ws/build/kyouka1_nav_rl' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/user/kyouka1_ws/src/kyouka1_nav_rl -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/user/kyouka1_ws/install/kyouka1_nav_rl
+Invoking command in '/home/user/kyouka1_ws/build/kyouka1_nav_rl': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/user/kyouka1_ws/build/kyouka1_nav_rl -- -j16 -l16
+Invoked command in '/home/user/kyouka1_ws/build/kyouka1_nav_rl' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/user/kyouka1_ws/build/kyouka1_nav_rl -- -j16 -l16
+Invoking command in '/home/user/kyouka1_ws/build/kyouka1_nav_rl': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/user/kyouka1_ws/build/kyouka1_nav_rl
+Invoked command in '/home/user/kyouka1_ws/build/kyouka1_nav_rl' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/user/kyouka1_ws/build/kyouka1_nav_rl

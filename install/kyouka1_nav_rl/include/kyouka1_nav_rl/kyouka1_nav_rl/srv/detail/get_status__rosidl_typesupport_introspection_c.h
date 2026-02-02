@@ -1,0 +1,1 @@
+/home/user/kyouka1_ws/build/kyouka1_nav_rl/rosidl_typesupport_introspection_c/kyouka1_nav_rl/srv/detail/get_status__rosidl_typesupport_introspection_c.h

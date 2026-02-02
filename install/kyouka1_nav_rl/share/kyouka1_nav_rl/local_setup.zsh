@@ -1,0 +1,1 @@
+/home/user/kyouka1_ws/build/kyouka1_nav_rl/ament_cmake_environment_hooks/local_setup.zsh

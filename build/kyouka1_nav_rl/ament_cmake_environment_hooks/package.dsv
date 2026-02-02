@@ -1,0 +1,4 @@
+source;share/kyouka1_nav_rl/local_setup.bash
+source;share/kyouka1_nav_rl/local_setup.dsv
+source;share/kyouka1_nav_rl/local_setup.sh
+source;share/kyouka1_nav_rl/local_setup.zsh

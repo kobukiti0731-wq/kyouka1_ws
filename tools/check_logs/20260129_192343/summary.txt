@@ -1,0 +1,25 @@
+=== kyouka1_env CHECK SUMMARY ===
+output_dir: /home/user/kyouka1_ws/tools/check_logs/20260129_192343
+
+[Graph]
+topics_ok: {'/scan': True, '/odom': True, '/cmd_vel': True}
+optional_topics_ok: {'/model_states': True, '/kyouka1_env/event': True}
+services_ok: {'/kyouka1_env/reset_episode': True, '/kyouka1_env/get_observation': True, '/kyouka1_env/get_status': True}
+gazebo_services_ok: {'spawn': True, 'set': True, 'pause': True, 'unpause': True}
+graph_file: /home/user/kyouka1_ws/tools/check_logs/20260129_192343/graph.txt
+
+[Reset Checks]
+reset_count: 10
+reset_failures: 0
+obs_len_bad: 0 (expected >= 24)
+obs_nan: 0
+obs_inf: 0
+
+[Episode Checks]
+episodes: 50
+reason_counts: {'collision': 48, 'timeout': 2}
+episode_len<=2: 0
+safety_break: 0
+goal_signal_wgt_span: 1.734
+
+[Hints]

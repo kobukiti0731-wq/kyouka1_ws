@@ -1,0 +1,12 @@
+srv/GetObservation.idl
+srv/GetObservation.srv
+srv/GetObservation_Request.msg
+srv/GetObservation_Response.msg
+srv/GetStatus.idl
+srv/GetStatus.srv
+srv/GetStatus_Request.msg
+srv/GetStatus_Response.msg
+srv/ResetEpisode.idl
+srv/ResetEpisode.srv
+srv/ResetEpisode_Request.msg
+srv/ResetEpisode_Response.msg

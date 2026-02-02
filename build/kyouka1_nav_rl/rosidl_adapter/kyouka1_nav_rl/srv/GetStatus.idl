@@ -1,0 +1,25 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from kyouka1_nav_rl/srv/GetStatus.srv
+// generated code does not contain a copyright notice
+
+
+module kyouka1_nav_rl {
+  module srv {
+    struct GetStatus_Request {
+      uint8 structure_needs_at_least_one_member;
+    };
+    struct GetStatus_Response {
+      boolean is_success;
+
+      boolean is_collision;
+
+      boolean is_timeout;
+
+      float dg;
+
+      float min_scan;
+
+      int32 step;
+    };
+  };
+};

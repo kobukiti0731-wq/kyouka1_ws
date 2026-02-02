@@ -1,0 +1,186 @@
+--- /home/user/kyouka1_ws/backups/20260126_132320/src/kyouka1_nav_rl/config/env.yaml	2026-01-26 12:56:44.386843339 +0900
++++ /home/user/kyouka1_ws/src/kyouka1_nav_rl/config/env.yaml	2026-01-26 13:24:23.834298143 +0900
+@@ -21,8 +21,15 @@
+ robot_model_name: turtlebot3_burger
+ scan_topic: /scan
+ odom_topic: /odom
++cmd_vel_topic: /cmd_vel
+ goal_confirm_steps: 2
+ debug_stride: 20
++cmd_log_stride: 50
++diag_cmd_vel: false
++diag_speed: 0.1
++diag_duration: 1.0
++unique_entity_names: false
++spawn_log: true
+ 
+ # reward/termination thresholds
+ dot: 0.3
+--- /home/user/kyouka1_ws/backups/20260126_132320/src/kyouka1_nav_rl/kyouka1_nav_rl/env_node.py	2026-01-26 12:56:57.184284491 +0900
++++ /home/user/kyouka1_ws/src/kyouka1_nav_rl/kyouka1_nav_rl/env_node.py	2026-01-26 13:23:46.521576283 +0900
+@@ -61,7 +61,15 @@
+         self.goal_pub = self.create_publisher(PoseStamped, '/kyouka1_env/goal_pose', qos_pub)
+         self.min_scan_pub = self.create_publisher(Float32, '/kyouka1_env/min_scan', 10)
+         self.event_pub = self.create_publisher(String, '/kyouka1_env/event', 10)
+-        self.cmd_pub = self.create_publisher(Twist, '/cmd_vel', 10)
++        self.cmd_vel_topic = self.config.get('cmd_vel_topic', '/cmd_vel')
++        self.cmd_pub = self.create_publisher(Twist, self.cmd_vel_topic, 10)
++        self.cmd_log_stride = int(self.config.get('cmd_log_stride', 50))
++        self._cmd_pub_count = 0
++        self.diag_cmd_vel = bool(self.config.get('diag_cmd_vel', False))
++        self.diag_speed = float(self.config.get('diag_speed', 0.1))
++        self.diag_duration = float(self.config.get('diag_duration', 1.0))
++        self._diag_start_time = None
++        self._diag_timer = None
+ 
+         self.reset_srv = self.create_service(ResetEpisode, '/kyouka1_env/reset_episode', self._on_reset, callback_group=self.cb_group)
+         self.obs_srv = self.create_service(GetObservation, '/kyouka1_env/get_observation', self._on_get_observation, callback_group=self.cb_group)
+@@ -77,6 +85,11 @@
+         self._goal_reach_count = 0
+         self.debug_stride = int(self.config.get('debug_stride', 20))
+ 
++        if self.diag_cmd_vel:
++            self._diag_start_time = time.time()
++            self._diag_timer = self.create_timer(0.1, self._on_diag_timer)
++            self.get_logger().info(f'Diagnostic cmd_vel enabled: {self.cmd_vel_topic}')
++
+     def _wait_for_data(self, timeout_sec: float = 2.0) -> bool:
+         deadline = time.time() + timeout_sec
+         while time.time() < deadline:
+@@ -143,11 +156,36 @@
+         msg.data = text
+         self.event_pub.publish(msg)
+ 
++    def _publish_cmd(self, cmd: Twist, reason: str = ''):
++        self.cmd_pub.publish(cmd)
++        self._cmd_pub_count += 1
++        if self.cmd_log_stride > 0 and (self._cmd_pub_count % self.cmd_log_stride == 0):
++            self.get_logger().info(
++                f'cmd_vel[{reason}]: v={cmd.linear.x:.2f} w={cmd.angular.z:.2f}'
++            )
++
++    def _on_diag_timer(self):
++        if self._diag_start_time is None:
++            return
++        elapsed = time.time() - self._diag_start_time
++        if elapsed < self.diag_duration:
++            cmd = Twist()
++            cmd.linear.x = self.diag_speed
++            cmd.angular.z = 0.0
++            self._publish_cmd(cmd, reason='diag')
++        else:
++            cmd = Twist()
++            self._publish_cmd(cmd, reason='diag_stop')
++            if self._diag_timer is not None:
++                self._diag_timer.cancel()
++            self._diag_timer = None
++            self._diag_start_time = None
++
+     def _stop_robot(self):
+         cmd = Twist()
+         cmd.linear.x = 0.0
+         cmd.angular.z = 0.0
+-        self.cmd_pub.publish(cmd)
++        self._publish_cmd(cmd, reason='stop')
+ 
+     def _try_initial_reset(self):
+         if self._did_initial_reset:
+--- /home/user/kyouka1_ws/backups/20260126_132320/src/kyouka1_nav_rl/kyouka1_nav_rl/episode_manager.py	2026-01-26 12:06:26.040460333 +0900
++++ /home/user/kyouka1_ws/src/kyouka1_nav_rl/kyouka1_nav_rl/episode_manager.py	2026-01-26 13:24:33.774902570 +0900
+@@ -33,6 +33,10 @@
+         self.goal_size = float(config.get('goal_size', 0.3))
+         self.max_tries = int(config.get('max_tries', 200))
+         self.robot_model_name = config.get('robot_model_name', 'turtlebot3_burger')
++        self.unique_entity_names = bool(config.get('unique_entity_names', False))
++        self.spawn_log = bool(config.get('spawn_log', True))
++        self.episode_id = 0
++        self._current_entities: List[str] = []
+ 
+         share = get_package_share_directory('kyouka1_nav_rl')
+         with open(f"{share}/models/obstacle_box/model.sdf", 'r', encoding='utf-8') as f:
+@@ -53,21 +57,36 @@
+     def _place_entity(self, name: str, sdf: str, pose, twist: Twist = None) -> bool:
+         if self._entity_exists(name):
+             if self.gz.set_model_state(name, pose, twist=twist):
++                if self.spawn_log:
++                    self.logger.info(f'set_model_state ok: {name}')
+                 return True
+ 
+         if self.gz.spawn_entity(name, sdf, pose):
+             self._spawned.add(name)
++            if self.spawn_log:
++                self.logger.info(f'spawn_entity ok: {name}')
+             return True
+ 
+         if self.gz.set_model_state(name, pose, twist=twist):
+             self._spawned.add(name)
++            if self.spawn_log:
++                self.logger.info(f'set_model_state ok(after spawn fail): {name}')
+             return True
+ 
+         if self.gz.delete_entity(name) and self.gz.spawn_entity(name, sdf, pose):
+             self._spawned.add(name)
++            if self.spawn_log:
++                self.logger.info(f'delete+spawn ok: {name}')
+             return True
++        if self.spawn_log:
++            self.logger.warn(f'place_entity failed: {name}')
+         return False
+ 
++    def _delete_entities(self, names: List[str]):
++        for name in names:
++            if not self.gz.delete_entity(name):
++                self.logger.warn(f'Delete failed for {name} (may not exist)')
++
+     def _sample_xy(self, margin_extra: float, margin_wall: float) -> Tuple[float, float]:
+         half = self.world_size / 2.0
+         limit = half - margin_wall - margin_extra
+@@ -126,18 +145,30 @@
+         if not self.gz.set_model_state(self.robot_model_name, robot_pose, twist=zero_twist):
+             self.logger.warn('Failed to reset robot pose')
+ 
++        self.episode_id += 1
++        if self.unique_entity_names and self._current_entities:
++            self._delete_entities(self._current_entities)
++            self._current_entities = []
++
+         obstacles = self._sample_obstacles()
+         for i, (x, y) in enumerate(obstacles):
+             name = f'obstacle_{i}'
++            if self.unique_entity_names:
++                name = f'{name}_{self.episode_id}'
+             pose = pose_from_xy_yaw(x, y, 0.0, z=self.obstacle_size / 2.0)
+             if not self._place_entity(name, self.obstacle_sdf, pose):
+                 self.logger.warn(f'Failed to place {name}')
++            self._current_entities.append(name)
+ 
+         goal_xy = self._sample_goal(obstacles)
+         goal_pose = pose_from_xy_yaw(goal_xy[0], goal_xy[1], 0.0, z=self.goal_size / 2.0)
+-        if not self._place_entity('goal', self.goal_sdf, goal_pose):
++        goal_name = 'goal'
++        if self.unique_entity_names:
++            goal_name = f'goal_{self.episode_id}'
++        if not self._place_entity(goal_name, self.goal_sdf, goal_pose):
+             self.logger.warn('Failed to place goal')
+         self.last_goal_xy = goal_xy
++        self._current_entities.append(goal_name)
+ 
+         self.gz.unpause_physics()
+         self.logger.info(
+--- /home/user/kyouka1_ws/backups/20260126_132320/src/rl/env_gymnasium.py	2026-01-26 12:22:04.300286789 +0900
++++ /home/user/kyouka1_ws/src/rl/env_gymnasium.py	2026-01-26 13:24:13.376822474 +0900
+@@ -30,12 +30,13 @@
+         self.v_max = float(self.config.get('v_max', 0.22))
+         self.w_max = float(self.config.get('w_max', 1.0))
+         self.dg_max = float(self.config.get('dg_max', 7.5))
++        self.cmd_vel_topic = self.config.get('cmd_vel_topic', '/cmd_vel')
+ 
+         if not rclpy.ok():
+             rclpy.init()
+         self.node = Node('kyouka1_gym_env')
+ 
+-        self.cmd_pub = self.node.create_publisher(Twist, '/cmd_vel', 10)
++        self.cmd_pub = self.node.create_publisher(Twist, self.cmd_vel_topic, 10)
+         self.reset_cli = self.node.create_client(ResetEpisode, '/kyouka1_env/reset_episode')
+         self.obs_cli = self.node.create_client(GetObservation, '/kyouka1_env/get_observation')
+         self.status_cli = self.node.create_client(GetStatus, '/kyouka1_env/get_status')

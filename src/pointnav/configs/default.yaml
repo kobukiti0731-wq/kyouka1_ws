@@ -1,0 +1,18 @@
+# PointNav default config
+output_root: /home/user/kyouka1_ws/outputs/runs
+run_id: default
+seed: 0
+
+debug:
+  dry_run: true
+
+train:
+  total_steps: 10000
+  save_model_name: model.pt
+  log_name: train.log
+  metrics_csv: train_metrics.csv
+
+eval:
+  episodes: 20
+  results_csv: eval_results.csv
+  summary_txt: eval_summary.txt

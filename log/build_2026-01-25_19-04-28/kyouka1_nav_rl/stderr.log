@@ -1,0 +1,22 @@
+CMake Error at /opt/ros/humble/share/ament_cmake_python/cmake/ament_python_install_package.cmake:106 (add_custom_target):
+  add_custom_target cannot create target
+  "ament_cmake_python_symlink_kyouka1_nav_rl" because another target with the
+  same name already exists.  The existing target is a custom target created
+  in source directory "/home/user/kyouka1_ws/src/kyouka1_nav_rl".  See
+  documentation for policy CMP0002 for more details.
+Call Stack (most recent call first):
+  /opt/ros/humble/share/ament_cmake_python/cmake/ament_python_install_package.cmake:39 (_ament_cmake_python_install_package)
+  CMakeLists.txt:33 (ament_python_install_package)
+
+
+CMake Error at /opt/ros/humble/share/ament_cmake_python/cmake/ament_python_install_package.cmake:141 (add_custom_target):
+  add_custom_target cannot create target
+  "ament_cmake_python_build_kyouka1_nav_rl_egg" because another target with
+  the same name already exists.  The existing target is a custom target
+  created in source directory "/home/user/kyouka1_ws/src/kyouka1_nav_rl".
+  See documentation for policy CMP0002 for more details.
+Call Stack (most recent call first):
+  /opt/ros/humble/share/ament_cmake_python/cmake/ament_python_install_package.cmake:39 (_ament_cmake_python_install_package)
+  CMakeLists.txt:33 (ament_python_install_package)
+
+

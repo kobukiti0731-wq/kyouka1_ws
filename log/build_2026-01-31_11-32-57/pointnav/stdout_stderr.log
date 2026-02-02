@@ -1,0 +1,21 @@
+running develop
+running egg_info
+writing pointnav.egg-info/PKG-INFO
+writing dependency_links to pointnav.egg-info/dependency_links.txt
+writing entry points to pointnav.egg-info/entry_points.txt
+writing requirements to pointnav.egg-info/requires.txt
+writing top-level names to pointnav.egg-info/top_level.txt
+reading manifest file 'pointnav.egg-info/SOURCES.txt'
+writing manifest file 'pointnav.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav.egg-link (link to .)
+Installing pointnav_eval script to /home/user/kyouka1_ws/install/pointnav/lib/pointnav
+Installing pointnav_train script to /home/user/kyouka1_ws/install/pointnav/lib/pointnav
+
+Installed /home/user/kyouka1_ws/build/pointnav
+running symlink_data
+symbolically linking /home/user/kyouka1_ws/build/pointnav/resource/pointnav -> /home/user/kyouka1_ws/install/pointnav/share/ament_index/resource_index/packages
+symbolically linking /home/user/kyouka1_ws/build/pointnav/package.xml -> /home/user/kyouka1_ws/install/pointnav/share/pointnav
+symbolically linking /home/user/kyouka1_ws/build/pointnav/launch/train.launch.py -> /home/user/kyouka1_ws/install/pointnav/share/pointnav/launch
+symbolically linking /home/user/kyouka1_ws/build/pointnav/launch/eval.launch.py -> /home/user/kyouka1_ws/install/pointnav/share/pointnav/launch
+symbolically linking /home/user/kyouka1_ws/build/pointnav/configs/default.yaml -> /home/user/kyouka1_ws/install/pointnav/share/pointnav/configs

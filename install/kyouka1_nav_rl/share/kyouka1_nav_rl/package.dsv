@@ -1,0 +1,11 @@
+source;share/kyouka1_nav_rl/hook/cmake_prefix_path.ps1
+source;share/kyouka1_nav_rl/hook/cmake_prefix_path.dsv
+source;share/kyouka1_nav_rl/hook/cmake_prefix_path.sh
+source;share/kyouka1_nav_rl/hook/ld_library_path_lib.ps1
+source;share/kyouka1_nav_rl/hook/ld_library_path_lib.dsv
+source;share/kyouka1_nav_rl/hook/ld_library_path_lib.sh
+source;share/kyouka1_nav_rl/local_setup.bash
+source;share/kyouka1_nav_rl/local_setup.dsv
+source;share/kyouka1_nav_rl/local_setup.ps1
+source;share/kyouka1_nav_rl/local_setup.sh
+source;share/kyouka1_nav_rl/local_setup.zsh

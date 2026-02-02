@@ -1,0 +1,1 @@
+/home/user/kyouka1_ws/src/kyouka1_nav_rl/launch/sim.launch.py

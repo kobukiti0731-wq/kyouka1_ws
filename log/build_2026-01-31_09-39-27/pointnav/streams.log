@@ -1,0 +1,46 @@
+[0.821s] Invoking command in '/home/user/kyouka1_ws/src/pointnav': PYTHONPATH=/home/user/kyouka1_ws/build/pointnav/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/pointnav build --build-base /home/user/kyouka1_ws/build/pointnav/build install --record /home/user/kyouka1_ws/build/pointnav/install.log --single-version-externally-managed install_data
+[1.029s] running egg_info
+[1.029s] creating ../../build/pointnav/pointnav.egg-info
+[1.030s] writing ../../build/pointnav/pointnav.egg-info/PKG-INFO
+[1.030s] writing dependency_links to ../../build/pointnav/pointnav.egg-info/dependency_links.txt
+[1.031s] writing entry points to ../../build/pointnav/pointnav.egg-info/entry_points.txt
+[1.031s] writing requirements to ../../build/pointnav/pointnav.egg-info/requires.txt
+[1.031s] writing top-level names to ../../build/pointnav/pointnav.egg-info/top_level.txt
+[1.031s] writing manifest file '../../build/pointnav/pointnav.egg-info/SOURCES.txt'
+[1.033s] reading manifest file '../../build/pointnav/pointnav.egg-info/SOURCES.txt'
+[1.034s] writing manifest file '../../build/pointnav/pointnav.egg-info/SOURCES.txt'
+[1.036s] running build
+[1.036s] running build_py
+[1.036s] creating /home/user/kyouka1_ws/build/pointnav/build
+[1.037s] creating /home/user/kyouka1_ws/build/pointnav/build/lib
+[1.037s] creating /home/user/kyouka1_ws/build/pointnav/build/lib/pointnav
+[1.038s] copying pointnav/eval.py -> /home/user/kyouka1_ws/build/pointnav/build/lib/pointnav
+[1.038s] copying pointnav/train.py -> /home/user/kyouka1_ws/build/pointnav/build/lib/pointnav
+[1.038s] copying pointnav/__init__.py -> /home/user/kyouka1_ws/build/pointnav/build/lib/pointnav
+[1.038s] running install
+[1.038s] running install_lib
+[1.039s] creating /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav
+[1.040s] copying /home/user/kyouka1_ws/build/pointnav/build/lib/pointnav/eval.py -> /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav
+[1.040s] copying /home/user/kyouka1_ws/build/pointnav/build/lib/pointnav/train.py -> /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav
+[1.040s] copying /home/user/kyouka1_ws/build/pointnav/build/lib/pointnav/__init__.py -> /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav
+[1.040s] byte-compiling /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav/eval.py to eval.cpython-310.pyc
+[1.041s] byte-compiling /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav/train.py to train.cpython-310.pyc
+[1.042s] byte-compiling /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav/__init__.py to __init__.cpython-310.pyc
+[1.042s] running install_data
+[1.042s] creating /home/user/kyouka1_ws/install/pointnav/share/ament_index
+[1.042s] creating /home/user/kyouka1_ws/install/pointnav/share/ament_index/resource_index
+[1.042s] creating /home/user/kyouka1_ws/install/pointnav/share/ament_index/resource_index/packages
+[1.043s] copying resource/pointnav -> /home/user/kyouka1_ws/install/pointnav/share/ament_index/resource_index/packages
+[1.043s] copying package.xml -> /home/user/kyouka1_ws/install/pointnav/share/pointnav
+[1.043s] creating /home/user/kyouka1_ws/install/pointnav/share/pointnav/launch
+[1.044s] copying launch/train.launch.py -> /home/user/kyouka1_ws/install/pointnav/share/pointnav/launch
+[1.044s] copying launch/eval.launch.py -> /home/user/kyouka1_ws/install/pointnav/share/pointnav/launch
+[1.044s] creating /home/user/kyouka1_ws/install/pointnav/share/pointnav/configs
+[1.044s] copying configs/default.yaml -> /home/user/kyouka1_ws/install/pointnav/share/pointnav/configs
+[1.044s] running install_egg_info
+[1.045s] Copying ../../build/pointnav/pointnav.egg-info to /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav-0.0.1-py3.10.egg-info
+[1.046s] running install_scripts
+[1.065s] Installing pointnav_eval script to /home/user/kyouka1_ws/install/pointnav/lib/pointnav
+[1.066s] Installing pointnav_train script to /home/user/kyouka1_ws/install/pointnav/lib/pointnav
+[1.066s] writing list of installed files to '/home/user/kyouka1_ws/build/pointnav/install.log'
+[1.086s] Invoked command in '/home/user/kyouka1_ws/src/pointnav' returned '0': PYTHONPATH=/home/user/kyouka1_ws/build/pointnav/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/pointnav build --build-base /home/user/kyouka1_ws/build/pointnav/build install --record /home/user/kyouka1_ws/build/pointnav/install.log --single-version-externally-managed install_data

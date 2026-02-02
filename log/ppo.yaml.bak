@@ -1,0 +1,19 @@
+env_config: /home/user/kyouka1_ws/src/kyouka1_nav_rl/config/env.yaml
+
+total_episodes: 1000
+max_steps: 500
+beams: 20
+fov_deg: 180.0
+v_max: 0.22
+w_max: 1.0
+dt: 0.1
+seed: 0
+
+learning_rate: 0.0003
+n_steps: 2048
+batch_size: 64
+gamma: 0.99
+gae_lambda: 0.95
+ent_coef: 0.0
+clip_range: 0.2
+checkpoint_episodes: 10

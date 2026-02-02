@@ -1,0 +1,9 @@
+source;share/pointnav/hook/pythonpath.ps1
+source;share/pointnav/hook/pythonpath.dsv
+source;share/pointnav/hook/pythonpath.sh
+source;share/pointnav/hook/ament_prefix_path.ps1
+source;share/pointnav/hook/ament_prefix_path.dsv
+source;share/pointnav/hook/ament_prefix_path.sh
+source;../../build/pointnav/share/pointnav/hook/pythonpath_develop.ps1
+source;../../build/pointnav/share/pointnav/hook/pythonpath_develop.dsv
+source;../../build/pointnav/share/pointnav/hook/pythonpath_develop.sh

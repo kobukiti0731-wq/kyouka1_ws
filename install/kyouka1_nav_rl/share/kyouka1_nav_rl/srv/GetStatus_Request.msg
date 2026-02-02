@@ -1,0 +1,1 @@
+/home/user/kyouka1_ws/build/kyouka1_nav_rl/rosidl_cmake/srv/GetStatus_Request.msg

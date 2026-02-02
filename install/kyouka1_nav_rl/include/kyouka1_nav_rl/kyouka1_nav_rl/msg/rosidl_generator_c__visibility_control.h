@@ -1,0 +1,1 @@
+/home/user/kyouka1_ws/build/kyouka1_nav_rl/rosidl_generator_c/kyouka1_nav_rl/msg/rosidl_generator_c__visibility_control.h

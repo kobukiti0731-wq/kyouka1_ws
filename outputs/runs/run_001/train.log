@@ -1,0 +1,5 @@
+run_id=run_001
+seed=123
+total_steps=10000
+dry_run=True
+training: dry_run completed

@@ -1,0 +1,17 @@
+// generated from rosidl_adapter/resource/srv.idl.em
+// with input from kyouka1_nav_rl/srv/GetObservation.srv
+// generated code does not contain a copyright notice
+
+
+module kyouka1_nav_rl {
+  module srv {
+    struct GetObservation_Request {
+      uint8 structure_needs_at_least_one_member;
+    };
+    struct GetObservation_Response {
+      sequence<float> obs;
+
+      boolean ok;
+    };
+  };
+};

@@ -1,0 +1,1 @@
+/home/user/kyouka1_ws/build/kyouka1_nav_rl/rosidl_generator_py/kyouka1_nav_rl/_kyouka1_nav_rl_s.ep.rosidl_typesupport_fastrtps_c.c

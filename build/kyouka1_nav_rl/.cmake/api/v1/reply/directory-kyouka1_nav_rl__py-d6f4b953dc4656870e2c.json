@@ -1,0 +1,14 @@
+{
+	"backtraceGraph" : 
+	{
+		"commands" : [],
+		"files" : [],
+		"nodes" : []
+	},
+	"installers" : [],
+	"paths" : 
+	{
+		"build" : "kyouka1_nav_rl__py",
+		"source" : "/home/user/kyouka1_ws/build/kyouka1_nav_rl/kyouka1_nav_rl__py"
+	}
+}

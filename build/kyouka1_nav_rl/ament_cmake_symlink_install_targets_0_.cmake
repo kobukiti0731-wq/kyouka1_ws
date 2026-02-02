@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/user/kyouka1_ws/build/kyouka1_nav_rl/rosidl_generator_py/kyouka1_nav_rl/kyouka1_nav_rl_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so" "TARGETS" "kyouka1_nav_rl__rosidl_typesupport_fastrtps_c__pyext" "DESTINATION" "local/lib/python3.10/dist-packages/kyouka1_nav_rl")

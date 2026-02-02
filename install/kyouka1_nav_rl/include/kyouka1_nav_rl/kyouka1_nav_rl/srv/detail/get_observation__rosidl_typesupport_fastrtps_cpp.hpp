@@ -1,0 +1,1 @@
+/home/user/kyouka1_ws/build/kyouka1_nav_rl/rosidl_typesupport_fastrtps_cpp/kyouka1_nav_rl/srv/detail/get_observation__rosidl_typesupport_fastrtps_cpp.hpp

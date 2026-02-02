@@ -1,0 +1,23 @@
+[0.615s] Invoking command in '/home/user/kyouka1_ws/build/pointnav': PYTHONPATH=/home/user/kyouka1_ws/build/pointnav/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/user/kyouka1_ws/build/pointnav/build --no-deps symlink_data --force
+[0.843s] running develop
+[0.982s] running egg_info
+[0.983s] writing pointnav.egg-info/PKG-INFO
+[0.983s] writing dependency_links to pointnav.egg-info/dependency_links.txt
+[0.984s] writing entry points to pointnav.egg-info/entry_points.txt
+[0.984s] writing requirements to pointnav.egg-info/requires.txt
+[0.984s] writing top-level names to pointnav.egg-info/top_level.txt
+[0.986s] reading manifest file 'pointnav.egg-info/SOURCES.txt'
+[0.987s] writing manifest file 'pointnav.egg-info/SOURCES.txt'
+[0.988s] running build_ext
+[0.989s] Creating /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav.egg-link (link to .)
+[0.989s] Installing pointnav_eval script to /home/user/kyouka1_ws/install/pointnav/lib/pointnav
+[0.990s] Installing pointnav_train script to /home/user/kyouka1_ws/install/pointnav/lib/pointnav
+[0.990s] 
+[0.990s] Installed /home/user/kyouka1_ws/build/pointnav
+[0.991s] running symlink_data
+[0.991s] symbolically linking /home/user/kyouka1_ws/build/pointnav/resource/pointnav -> /home/user/kyouka1_ws/install/pointnav/share/ament_index/resource_index/packages
+[0.991s] symbolically linking /home/user/kyouka1_ws/build/pointnav/package.xml -> /home/user/kyouka1_ws/install/pointnav/share/pointnav
+[0.991s] symbolically linking /home/user/kyouka1_ws/build/pointnav/launch/train.launch.py -> /home/user/kyouka1_ws/install/pointnav/share/pointnav/launch
+[0.991s] symbolically linking /home/user/kyouka1_ws/build/pointnav/launch/eval.launch.py -> /home/user/kyouka1_ws/install/pointnav/share/pointnav/launch
+[0.991s] symbolically linking /home/user/kyouka1_ws/build/pointnav/configs/default.yaml -> /home/user/kyouka1_ws/install/pointnav/share/pointnav/configs
+[1.022s] Invoked command in '/home/user/kyouka1_ws/build/pointnav' returned '0': PYTHONPATH=/home/user/kyouka1_ws/build/pointnav/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/user/kyouka1_ws/build/pointnav/build --no-deps symlink_data --force

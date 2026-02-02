@@ -1,0 +1,4 @@
+source;share/kyouka1_nav_rl/environment/ament_prefix_path.sh
+source;share/kyouka1_nav_rl/environment/library_path.sh
+source;share/kyouka1_nav_rl/environment/path.sh
+source;share/kyouka1_nav_rl/environment/pythonpath.sh

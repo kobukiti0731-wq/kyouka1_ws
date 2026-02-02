@@ -1,0 +1,1 @@
+/home/user/kyouka1_ws/build/kyouka1_nav_rl/ament_cmake_export_include_directories/ament_cmake_export_include_directories-extras.cmake

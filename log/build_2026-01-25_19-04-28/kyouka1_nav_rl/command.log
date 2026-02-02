@@ -1,0 +1,2 @@
+Invoking command in '/home/user/kyouka1_ws/build/kyouka1_nav_rl': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/user/kyouka1_ws/src/kyouka1_nav_rl -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/user/kyouka1_ws/install/kyouka1_nav_rl
+Invoked command in '/home/user/kyouka1_ws/build/kyouka1_nav_rl' returned '1': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/user/kyouka1_ws/src/kyouka1_nav_rl -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/user/kyouka1_ws/install/kyouka1_nav_rl

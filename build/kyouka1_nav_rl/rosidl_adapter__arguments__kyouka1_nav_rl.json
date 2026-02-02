@@ -1,0 +1,8 @@
+{
+  "package_name": "kyouka1_nav_rl",
+  "non_idl_tuples": [
+    "/home/user/kyouka1_ws/src/kyouka1_nav_rl:srv/GetObservation.srv",
+    "/home/user/kyouka1_ws/src/kyouka1_nav_rl:srv/ResetEpisode.srv",
+    "/home/user/kyouka1_ws/src/kyouka1_nav_rl:srv/GetStatus.srv"
+  ]
+}

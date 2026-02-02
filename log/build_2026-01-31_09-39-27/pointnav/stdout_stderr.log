@@ -1,0 +1,44 @@
+running egg_info
+creating ../../build/pointnav/pointnav.egg-info
+writing ../../build/pointnav/pointnav.egg-info/PKG-INFO
+writing dependency_links to ../../build/pointnav/pointnav.egg-info/dependency_links.txt
+writing entry points to ../../build/pointnav/pointnav.egg-info/entry_points.txt
+writing requirements to ../../build/pointnav/pointnav.egg-info/requires.txt
+writing top-level names to ../../build/pointnav/pointnav.egg-info/top_level.txt
+writing manifest file '../../build/pointnav/pointnav.egg-info/SOURCES.txt'
+reading manifest file '../../build/pointnav/pointnav.egg-info/SOURCES.txt'
+writing manifest file '../../build/pointnav/pointnav.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/user/kyouka1_ws/build/pointnav/build
+creating /home/user/kyouka1_ws/build/pointnav/build/lib
+creating /home/user/kyouka1_ws/build/pointnav/build/lib/pointnav
+copying pointnav/eval.py -> /home/user/kyouka1_ws/build/pointnav/build/lib/pointnav
+copying pointnav/train.py -> /home/user/kyouka1_ws/build/pointnav/build/lib/pointnav
+copying pointnav/__init__.py -> /home/user/kyouka1_ws/build/pointnav/build/lib/pointnav
+running install
+running install_lib
+creating /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav
+copying /home/user/kyouka1_ws/build/pointnav/build/lib/pointnav/eval.py -> /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav
+copying /home/user/kyouka1_ws/build/pointnav/build/lib/pointnav/train.py -> /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav
+copying /home/user/kyouka1_ws/build/pointnav/build/lib/pointnav/__init__.py -> /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav
+byte-compiling /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav/eval.py to eval.cpython-310.pyc
+byte-compiling /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav/train.py to train.cpython-310.pyc
+byte-compiling /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav/__init__.py to __init__.cpython-310.pyc
+running install_data
+creating /home/user/kyouka1_ws/install/pointnav/share/ament_index
+creating /home/user/kyouka1_ws/install/pointnav/share/ament_index/resource_index
+creating /home/user/kyouka1_ws/install/pointnav/share/ament_index/resource_index/packages
+copying resource/pointnav -> /home/user/kyouka1_ws/install/pointnav/share/ament_index/resource_index/packages
+copying package.xml -> /home/user/kyouka1_ws/install/pointnav/share/pointnav
+creating /home/user/kyouka1_ws/install/pointnav/share/pointnav/launch
+copying launch/train.launch.py -> /home/user/kyouka1_ws/install/pointnav/share/pointnav/launch
+copying launch/eval.launch.py -> /home/user/kyouka1_ws/install/pointnav/share/pointnav/launch
+creating /home/user/kyouka1_ws/install/pointnav/share/pointnav/configs
+copying configs/default.yaml -> /home/user/kyouka1_ws/install/pointnav/share/pointnav/configs
+running install_egg_info
+Copying ../../build/pointnav/pointnav.egg-info to /home/user/kyouka1_ws/install/pointnav/lib/python3.10/site-packages/pointnav-0.0.1-py3.10.egg-info
+running install_scripts
+Installing pointnav_eval script to /home/user/kyouka1_ws/install/pointnav/lib/pointnav
+Installing pointnav_train script to /home/user/kyouka1_ws/install/pointnav/lib/pointnav
+writing list of installed files to '/home/user/kyouka1_ws/build/pointnav/install.log'

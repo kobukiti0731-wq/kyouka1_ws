@@ -1,0 +1,219 @@
+[0.021s] Invoking command in '/home/user/kyouka1_ws/build/kyouka1_nav_rl': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/user/kyouka1_ws/install/pointnav:/opt/ros/humble /usr/bin/cmake /home/user/kyouka1_ws/src/kyouka1_nav_rl -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/user/kyouka1_ws/install/kyouka1_nav_rl
+[0.044s] -- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.189s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.212s] -- Found rclpy: 3.3.17 (/opt/ros/humble/share/rclpy/cmake)
+[0.213s] -- Found std_msgs: 4.9.0 (/opt/ros/humble/share/std_msgs/cmake)
+[0.363s] -- Found rosidl_generator_c: 3.1.7 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[0.367s] -- Found rosidl_adapter: 3.1.7 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[0.377s] -- Found rosidl_generator_cpp: 3.1.7 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[0.396s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.421s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.457s] -- Found std_srvs: 4.9.0 (/opt/ros/humble/share/std_srvs/cmake)
+[0.474s] -- Found geometry_msgs: 4.9.0 (/opt/ros/humble/share/geometry_msgs/cmake)
+[0.494s] -- Found nav_msgs: 4.9.0 (/opt/ros/humble/share/nav_msgs/cmake)
+[0.517s] -- Found sensor_msgs: 4.9.0 (/opt/ros/humble/share/sensor_msgs/cmake)
+[0.540s] -- Found gazebo_msgs: 3.9.0 (/opt/ros/humble/share/gazebo_msgs/cmake)
+[0.587s] -- Found rosidl_default_generators: 1.2.0 (/opt/ros/humble/share/rosidl_default_generators/cmake)
+[0.880s] -- Found ament_cmake_ros: 0.10.0 (/opt/ros/humble/share/ament_cmake_ros/cmake)
+[1.264s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.413s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.450s] -- Found python_cmake_module: 0.10.0 (/opt/ros/humble/share/python_cmake_module/cmake)
+[1.478s] -- Using PYTHON_EXECUTABLE: /usr/bin/python3
+[1.478s] -- Using PYTHON_INCLUDE_DIRS: /usr/include/python3.10
+[1.478s] -- Using PYTHON_LIBRARIES: /usr/lib/x86_64-linux-gnu/libpython3.10.so
+[1.532s] -- Configuring done
+[1.582s] -- Generating done
+[1.594s] -- Build files have been written to: /home/user/kyouka1_ws/build/kyouka1_nav_rl
+[1.601s] Invoked command in '/home/user/kyouka1_ws/build/kyouka1_nav_rl' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/user/kyouka1_ws/install/pointnav:/opt/ros/humble /usr/bin/cmake /home/user/kyouka1_ws/src/kyouka1_nav_rl -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/user/kyouka1_ws/install/kyouka1_nav_rl
+[1.603s] Invoking command in '/home/user/kyouka1_ws/build/kyouka1_nav_rl': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/user/kyouka1_ws/install/pointnav:/opt/ros/humble /usr/bin/cmake --build /home/user/kyouka1_ws/build/kyouka1_nav_rl -- -j16 -l16
+[1.648s] [35m[1mConsolidate compiler generated dependencies of target kyouka1_nav_rl__rosidl_generator_c[0m
+[1.659s] [  2%] Built target kyouka1_nav_rl__cpp
+[1.670s] [ 12%] Built target kyouka1_nav_rl__rosidl_generator_c
+[1.673s] [ 12%] Built target ament_cmake_python_symlink_kyouka1_nav_rl
+[1.677s] [35m[1mConsolidate compiler generated dependencies of target kyouka1_nav_rl__rosidl_typesupport_cpp[0m
+[1.680s] [35m[1mConsolidate compiler generated dependencies of target kyouka1_nav_rl__rosidl_typesupport_introspection_cpp[0m
+[1.682s] [35m[1mConsolidate compiler generated dependencies of target kyouka1_nav_rl__rosidl_typesupport_fastrtps_cpp[0m
+[1.690s] [35m[1mConsolidate compiler generated dependencies of target kyouka1_nav_rl__rosidl_typesupport_c[0m
+[1.690s] [35m[1mConsolidate compiler generated dependencies of target kyouka1_nav_rl__rosidl_typesupport_introspection_c[0m
+[1.691s] [35m[1mConsolidate compiler generated dependencies of target kyouka1_nav_rl__rosidl_typesupport_fastrtps_c[0m
+[1.696s] [ 23%] Built target kyouka1_nav_rl__rosidl_typesupport_introspection_cpp
+[1.698s] [ 34%] Built target kyouka1_nav_rl__rosidl_typesupport_cpp
+[1.699s] [ 44%] Built target kyouka1_nav_rl__rosidl_typesupport_fastrtps_cpp
+[1.706s] [ 65%] Built target kyouka1_nav_rl__rosidl_typesupport_introspection_c
+[1.706s] [ 65%] Built target kyouka1_nav_rl__rosidl_typesupport_c
+[1.709s] [ 76%] Built target kyouka1_nav_rl__rosidl_typesupport_fastrtps_c
+[1.729s] [ 76%] Built target kyouka1_nav_rl
+[1.750s] [ 78%] Built target kyouka1_nav_rl__py
+[1.761s] [35m[1mConsolidate compiler generated dependencies of target kyouka1_nav_rl__rosidl_generator_py[0m
+[1.775s] [ 87%] Built target kyouka1_nav_rl__rosidl_generator_py
+[1.786s] [ 87%] Built target copy_python_sources
+[1.787s] [35m[1mConsolidate compiler generated dependencies of target kyouka1_nav_rl__rosidl_typesupport_c__pyext[0m
+[1.788s] [35m[1mConsolidate compiler generated dependencies of target kyouka1_nav_rl__rosidl_typesupport_fastrtps_c__pyext[0m
+[1.788s] [35m[1mConsolidate compiler generated dependencies of target kyouka1_nav_rl__rosidl_typesupport_introspection_c__pyext[0m
+[1.800s] [ 91%] Built target kyouka1_nav_rl__rosidl_typesupport_introspection_c__pyext
+[1.801s] [ 95%] Built target kyouka1_nav_rl__rosidl_typesupport_fastrtps_c__pyext
+[1.802s] [100%] Built target kyouka1_nav_rl__rosidl_typesupport_c__pyext
+[1.901s] running egg_info
+[1.901s] writing kyouka1_nav_rl.egg-info/PKG-INFO
+[1.901s] writing dependency_links to kyouka1_nav_rl.egg-info/dependency_links.txt
+[1.902s] writing top-level names to kyouka1_nav_rl.egg-info/top_level.txt
+[1.905s] reading manifest file 'kyouka1_nav_rl.egg-info/SOURCES.txt'
+[1.905s] writing manifest file 'kyouka1_nav_rl.egg-info/SOURCES.txt'
+[1.934s] [100%] Built target ament_cmake_python_build_kyouka1_nav_rl_egg
+[1.950s] Invoked command in '/home/user/kyouka1_ws/build/kyouka1_nav_rl' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/user/kyouka1_ws/install/pointnav:/opt/ros/humble /usr/bin/cmake --build /home/user/kyouka1_ws/build/kyouka1_nav_rl -- -j16 -l16
+[1.961s] Invoking command in '/home/user/kyouka1_ws/build/kyouka1_nav_rl': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/user/kyouka1_ws/install/pointnav:/opt/ros/humble /usr/bin/cmake --install /home/user/kyouka1_ws/build/kyouka1_nav_rl
+[1.969s] -- Install configuration: ""
+[1.970s] -- Execute custom install script
+[1.970s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/ament_index/resource_index/rosidl_interfaces/kyouka1_nav_rl
+[1.970s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/msg/rosidl_generator_c__visibility_control.h
+[1.971s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_observation__functions.h
+[1.972s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_observation__struct.h
+[1.972s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_observation__type_support.h
+[1.972s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_status__functions.h
+[1.972s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_status__struct.h
+[1.972s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_status__type_support.h
+[1.973s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/reset_episode__functions.h
+[1.973s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/reset_episode__struct.h
+[1.973s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/reset_episode__type_support.h
+[1.973s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/get_observation.h
+[1.974s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/get_status.h
+[1.974s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/reset_episode.h
+[1.974s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/environment/library_path.sh
+[1.974s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/environment/library_path.dsv
+[1.975s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/msg/rosidl_typesupport_fastrtps_c__visibility_control.h
+[1.975s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_observation__rosidl_typesupport_fastrtps_c.h
+[1.976s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_status__rosidl_typesupport_fastrtps_c.h
+[1.976s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/reset_episode__rosidl_typesupport_fastrtps_c.h
+[1.977s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/msg/rosidl_generator_cpp__visibility_control.hpp
+[1.977s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_observation__builder.hpp
+[1.978s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_observation__struct.hpp
+[1.978s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_observation__traits.hpp
+[1.979s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_observation__type_support.hpp
+[1.979s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_status__builder.hpp
+[1.979s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_status__struct.hpp
+[1.980s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_status__traits.hpp
+[1.980s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_status__type_support.hpp
+[1.981s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/reset_episode__builder.hpp
+[1.981s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/reset_episode__struct.hpp
+[1.981s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/reset_episode__traits.hpp
+[1.982s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/reset_episode__type_support.hpp
+[1.982s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/get_observation.hpp
+[1.982s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/get_status.hpp
+[1.982s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/reset_episode.hpp
+[1.983s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/msg/rosidl_typesupport_fastrtps_cpp__visibility_control.h
+[1.983s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_observation__rosidl_typesupport_fastrtps_cpp.hpp
+[1.983s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_status__rosidl_typesupport_fastrtps_cpp.hpp
+[1.983s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/reset_episode__rosidl_typesupport_fastrtps_cpp.hpp
+[1.984s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/msg/rosidl_typesupport_introspection_c__visibility_control.h
+[1.984s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_observation__rosidl_typesupport_introspection_c.h
+[1.984s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_status__rosidl_typesupport_introspection_c.h
+[1.985s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/reset_episode__rosidl_typesupport_introspection_c.h
+[1.985s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_observation__rosidl_typesupport_introspection_cpp.hpp
+[1.986s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/get_status__rosidl_typesupport_introspection_cpp.hpp
+[1.986s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/include/kyouka1_nav_rl/kyouka1_nav_rl/srv/detail/reset_episode__rosidl_typesupport_introspection_cpp.hpp
+[1.986s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/environment/pythonpath.sh
+[1.987s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/environment/pythonpath.dsv
+[1.987s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl-0.0.1-py3.10.egg-info/PKG-INFO
+[1.989s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl-0.0.1-py3.10.egg-info/SOURCES.txt
+[1.990s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl-0.0.1-py3.10.egg-info/dependency_links.txt
+[1.990s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl-0.0.1-py3.10.egg-info/top_level.txt
+[1.990s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/__init__.py
+[1.990s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/_kyouka1_nav_rl_s.ep.rosidl_typesupport_c.c
+[1.991s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/_kyouka1_nav_rl_s.ep.rosidl_typesupport_fastrtps_c.c
+[1.991s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/_kyouka1_nav_rl_s.ep.rosidl_typesupport_introspection_c.c
+[1.991s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/env_node.py
+[1.991s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/env_services.py
+[1.991s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/episode_manager.py
+[1.991s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/gazebo_api.py
+[1.991s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/kyouka1_nav_rl_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[1.991s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/kyouka1_nav_rl_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[1.991s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/kyouka1_nav_rl_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[1.991s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/libkyouka1_nav_rl__rosidl_generator_py.so
+[1.991s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/model_registry.py
+[1.992s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/reward_done.py
+[1.992s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/ros_env_node.py
+[1.992s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/srv/__init__.py
+[1.992s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/srv/_get_observation.py
+[1.992s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/srv/_get_observation_s.c
+[1.992s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/srv/_get_status.py
+[1.992s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/srv/_get_status_s.c
+[1.992s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/srv/_reset_episode.py
+[1.993s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/srv/_reset_episode_s.c
+[1.993s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/state_extractor.py
+[1.993s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/kyouka1_nav_rl_s__rosidl_typesupport_fastrtps_c.cpython-310-x86_64-linux-gnu.so
+[1.993s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/kyouka1_nav_rl_s__rosidl_typesupport_introspection_c.cpython-310-x86_64-linux-gnu.so
+[1.993s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/kyouka1_nav_rl_s__rosidl_typesupport_c.cpython-310-x86_64-linux-gnu.so
+[1.993s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/srv/GetObservation.idl
+[1.993s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/srv/ResetEpisode.idl
+[1.994s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/srv/GetStatus.idl
+[1.994s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/srv/GetObservation.srv
+[1.994s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/srv/GetObservation_Request.msg
+[1.994s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/srv/GetObservation_Response.msg
+[1.994s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/srv/ResetEpisode.srv
+[1.994s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/srv/ResetEpisode_Request.msg
+[1.994s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/srv/ResetEpisode_Response.msg
+[1.994s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/srv/GetStatus.srv
+[1.994s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/srv/GetStatus_Request.msg
+[1.994s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/srv/GetStatus_Response.msg
+[1.995s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/lib/kyouka1_nav_rl/env_node
+[1.995s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/launch/sim.launch.py
+[1.995s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/worlds/arena_10x10.world
+[1.995s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/models/goal_marker/model.config
+[1.995s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/models/goal_marker/model.sdf
+[1.995s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/models/obstacle_box/model.config
+[1.995s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/models/obstacle_box/model.sdf
+[1.996s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/models/turtlebot3_burger/model.config
+[1.996s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/models/turtlebot3_burger/model.sdf
+[1.996s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/config/env.yaml
+[1.996s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/ament_index/resource_index/package_run_dependencies/kyouka1_nav_rl
+[1.996s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/ament_index/resource_index/parent_prefix_path/kyouka1_nav_rl
+[1.997s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/environment/ament_prefix_path.sh
+[1.997s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/environment/ament_prefix_path.dsv
+[1.997s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/environment/path.sh
+[1.997s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/environment/path.dsv
+[1.998s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/local_setup.bash
+[1.999s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/local_setup.sh
+[1.999s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/local_setup.zsh
+[2.000s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/local_setup.dsv
+[2.000s] -- Symlinking: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/package.dsv
+[2.009s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/ament_index/resource_index/packages/kyouka1_nav_rl
+[2.010s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/rosidl_cmake-extras.cmake
+[2.010s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/ament_cmake_export_dependencies-extras.cmake
+[2.010s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/ament_cmake_export_include_directories-extras.cmake
+[2.010s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/ament_cmake_export_libraries-extras.cmake
+[2.011s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/ament_cmake_export_targets-extras.cmake
+[2.011s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/rosidl_cmake_export_typesupport_targets-extras.cmake
+[2.011s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/rosidl_cmake_export_typesupport_libraries-extras.cmake
+[2.011s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/kyouka1_nav_rlConfig.cmake
+[2.011s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/kyouka1_nav_rlConfig-version.cmake
+[2.011s] -- Up-to-date symlink: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/package.xml
+[2.011s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/lib/libkyouka1_nav_rl__rosidl_generator_c.so
+[2.011s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/lib/libkyouka1_nav_rl__rosidl_typesupport_fastrtps_c.so
+[2.011s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/lib/libkyouka1_nav_rl__rosidl_typesupport_fastrtps_cpp.so
+[2.012s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/lib/libkyouka1_nav_rl__rosidl_typesupport_introspection_c.so
+[2.012s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/lib/libkyouka1_nav_rl__rosidl_typesupport_c.so
+[2.012s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/lib/libkyouka1_nav_rl__rosidl_typesupport_introspection_cpp.so
+[2.012s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/lib/libkyouka1_nav_rl__rosidl_typesupport_cpp.so
+[2.046s] Listing '/home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl'...
+[2.046s] Compiling '/home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/__init__.py'...
+[2.046s] Compiling '/home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/gazebo_api.py'...
+[2.046s] Listing '/home/user/kyouka1_ws/install/kyouka1_nav_rl/local/lib/python3.10/dist-packages/kyouka1_nav_rl/srv'...
+[2.050s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/lib/libkyouka1_nav_rl__rosidl_generator_py.so
+[2.051s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/export_kyouka1_nav_rl__rosidl_generator_cExport.cmake
+[2.051s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/export_kyouka1_nav_rl__rosidl_generator_cExport-noconfig.cmake
+[2.051s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/export_kyouka1_nav_rl__rosidl_typesupport_fastrtps_cExport.cmake
+[2.051s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/export_kyouka1_nav_rl__rosidl_typesupport_fastrtps_cExport-noconfig.cmake
+[2.051s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/export_kyouka1_nav_rl__rosidl_generator_cppExport.cmake
+[2.051s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/export_kyouka1_nav_rl__rosidl_typesupport_fastrtps_cppExport.cmake
+[2.052s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/export_kyouka1_nav_rl__rosidl_typesupport_fastrtps_cppExport-noconfig.cmake
+[2.052s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/kyouka1_nav_rl__rosidl_typesupport_introspection_cExport.cmake
+[2.052s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/kyouka1_nav_rl__rosidl_typesupport_introspection_cExport-noconfig.cmake
+[2.052s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/kyouka1_nav_rl__rosidl_typesupport_cExport.cmake
+[2.052s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/kyouka1_nav_rl__rosidl_typesupport_cExport-noconfig.cmake
+[2.052s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/kyouka1_nav_rl__rosidl_typesupport_introspection_cppExport.cmake
+[2.052s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/kyouka1_nav_rl__rosidl_typesupport_introspection_cppExport-noconfig.cmake
+[2.052s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/kyouka1_nav_rl__rosidl_typesupport_cppExport.cmake
+[2.052s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/kyouka1_nav_rl__rosidl_typesupport_cppExport-noconfig.cmake
+[2.052s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/export_kyouka1_nav_rl__rosidl_generator_pyExport.cmake
+[2.052s] -- Up-to-date: /home/user/kyouka1_ws/install/kyouka1_nav_rl/share/kyouka1_nav_rl/cmake/export_kyouka1_nav_rl__rosidl_generator_pyExport-noconfig.cmake
+[2.054s] Invoked command in '/home/user/kyouka1_ws/build/kyouka1_nav_rl' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/user/kyouka1_ws/install/pointnav:/opt/ros/humble /usr/bin/cmake --install /home/user/kyouka1_ws/build/kyouka1_nav_rl

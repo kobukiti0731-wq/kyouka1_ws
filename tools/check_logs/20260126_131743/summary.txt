@@ -1,0 +1,28 @@
+=== kyouka1_env CHECK SUMMARY ===
+output_dir: /home/user/kyouka1_ws/tools/check_logs/20260126_131743
+
+[Graph]
+topics_ok: {'/scan': True, '/odom': True, '/cmd_vel': True}
+optional_topics_ok: {'/model_states': True, '/kyouka1_env/event': True}
+services_ok: {'/kyouka1_env/reset_episode': True, '/kyouka1_env/get_observation': True, '/kyouka1_env/get_status': True}
+gazebo_services_ok: {'spawn': True, 'set': True, 'pause': True, 'unpause': True}
+graph_file: /home/user/kyouka1_ws/tools/check_logs/20260126_131743/graph.txt
+
+[Reset Checks]
+reset_count: 10
+reset_failures: 10
+obs_len_bad: 10 (expected >= 24)
+obs_nan: 0
+obs_inf: 0
+
+[Episode Checks]
+episodes: 50
+reason_counts: {'reset_fail:reset service unavailable': 50}
+episode_len<=2: 50
+safety_break: 0
+
+[Hints]
+- Reset failed: check /kyouka1_env/reset_episode and Gazebo service calls
+- Observation length mismatch: beams config or /scan parser issue
+- Many episodes ended in 1-2 steps: done condition too strict or scan invalid
+- No timeouts observed: step counter/timeout condition may be wrong
