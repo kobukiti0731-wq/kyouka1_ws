@@ -54,3 +54,4 @@ tensorboard --logdir ~/kyouka1_ws/src/rl/logs
   - `/kyouka1_env/reset_episode`
   - `/kyouka1_env/get_observation`
   - `/kyouka1_env/get_status`
+# disable1
