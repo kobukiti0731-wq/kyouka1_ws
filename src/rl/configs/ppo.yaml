@@ -1,7 +1,7 @@
-env_config: /home/user/kyouka1_ws/src/kyouka1_nav_rl/config/env.yaml
+env_config: src/kyouka1_nav_rl/config/env.yaml
 
 run_id: run_default
-outputs_root: /home/user/kyouka1_ws/outputs/runs
+outputs_root: outputs/runs
 tb_flush_secs: 5
 tb_flush_steps: 50
 stdout_log_steps: 50

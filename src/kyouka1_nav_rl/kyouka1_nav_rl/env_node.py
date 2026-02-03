@@ -47,14 +47,35 @@ class EnvNode(Node):
         self.robot_model_name = self.config.get('robot_model_name', 'turtlebot3_burger')
         self.robot_spawn_z = float(self.config.get('robot_spawn_z', 0.0))
         self._robot_sdf_xml = None
-        try:
-            tb3_share = get_package_share_directory('turtlebot3_gazebo')
-            robot_sdf = os.path.join(tb3_share, 'models', 'turtlebot3_burger', 'model.sdf')
-            with open(robot_sdf, 'r', encoding='utf-8') as f:
-                self._robot_sdf_xml = f.read()
-            self.get_logger().info(f'Loaded robot SDF: {robot_sdf}')
-        except Exception as exc:
-            self.get_logger().warn(f'Failed to load turtlebot3_burger model.sdf: {exc}')
+        mode = os.environ.get('KYOUKA1_ROBOT_SOURCE', 'auto').lower()
+        if mode not in ('auto', 'tb3', 'bundled'):
+            mode = 'auto'
+        robot_sdf_candidates = []
+        if mode in ('auto', 'tb3'):
+            try:
+                tb3_share = get_package_share_directory('turtlebot3_gazebo')
+                robot_sdf_candidates.append(os.path.join(tb3_share, 'models', 'turtlebot3_burger', 'model.sdf'))
+            except Exception:
+                if mode == 'tb3':
+                    raise RuntimeError('turtlebot3_gazebo not found; install it or set KYOUKA1_ROBOT_SOURCE=bundled')
+        if mode in ('auto', 'bundled'):
+            try:
+                nav_share = get_package_share_directory('kyouka1_nav_rl')
+                robot_sdf_candidates.append(os.path.join(nav_share, 'models', 'turtlebot3_burger', 'model.sdf'))
+            except Exception:
+                pass
+        for robot_sdf in robot_sdf_candidates:
+            try:
+                with open(robot_sdf, 'r', encoding='utf-8') as f:
+                    self._robot_sdf_xml = f.read()
+                self.get_logger().info(f'Loaded robot SDF: {robot_sdf}')
+                break
+            except Exception:
+                continue
+        if self._robot_sdf_xml is None:
+            self.get_logger().warn('Failed to load turtlebot3_burger model.sdf from all known locations')
+            if mode == 'tb3':
+                raise RuntimeError('turtlebot3_gazebo model.sdf not found; install it or set KYOUKA1_ROBOT_SOURCE=bundled')
         self.goal_confirm_steps = int(self.config.get('goal_confirm_steps', 1))
 
         scan_topic = self.config.get('scan_topic', '/scan')

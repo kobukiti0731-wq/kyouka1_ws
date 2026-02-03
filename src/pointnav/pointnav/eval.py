@@ -9,6 +9,28 @@ def load_config(path: str):
         return yaml.safe_load(f)
 
 
+def resolve_workspace_root() -> str:
+    env_ws = os.environ.get('KYOUKA1_WS')
+    if env_ws:
+        return os.path.abspath(env_ws)
+    return os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
+
+
+def resolve_path(path: str, workspace_root: str, config_path: str) -> str:
+    if os.path.isabs(path):
+        return path
+
+    ws_candidate = os.path.abspath(os.path.join(workspace_root, path))
+    if os.path.exists(ws_candidate):
+        return ws_candidate
+
+    config_candidate = os.path.abspath(os.path.join(os.path.dirname(config_path), path))
+    if os.path.exists(config_candidate):
+        return config_candidate
+
+    return ws_candidate
+
+
 def ensure_dir(path: str):
     os.makedirs(path, exist_ok=True)
 
@@ -28,10 +50,13 @@ def main():
 
     print(f'[eval] start run_id={args.run_id} seed={args.seed} config={args.config}', flush=True)
 
-    cfg = load_config(args.config)
+    config_path = os.path.abspath(args.config)
+    cfg = load_config(config_path)
+    workspace_root = resolve_workspace_root()
     output_root = cfg.get('output_root')
     if not output_root:
         raise RuntimeError('output_root missing in config')
+    output_root = resolve_path(str(output_root), workspace_root, config_path)
 
     run_dir = os.path.join(output_root, args.run_id)
     ensure_dir(run_dir)

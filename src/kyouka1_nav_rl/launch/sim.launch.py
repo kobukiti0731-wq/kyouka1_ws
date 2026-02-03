@@ -8,13 +8,42 @@ from launch.substitutions import LaunchConfiguration, EnvironmentVariable, TextS
 from launch_ros.actions import Node
 
 
+def _resolve_robot_model(pkg_share: str):
+    mode = os.environ.get('KYOUKA1_ROBOT_SOURCE', 'auto').lower()
+    if mode not in ('auto', 'tb3', 'bundled'):
+        mode = 'auto'
+    bundled_models_dir = os.path.join(pkg_share, 'models')
+    bundled_robot_sdf = os.path.join(bundled_models_dir, 'turtlebot3_burger', 'model.sdf')
+
+    if mode in ('auto', 'tb3'):
+        try:
+            tb3_share = get_package_share_directory('turtlebot3_gazebo')
+            tb3_models_dir = os.path.join(tb3_share, 'models')
+            tb3_robot_sdf = os.path.join(tb3_models_dir, 'turtlebot3_burger', 'model.sdf')
+            if os.path.exists(tb3_robot_sdf):
+                return tb3_robot_sdf, tb3_models_dir
+        except Exception:
+            if mode == 'tb3':
+                raise RuntimeError('turtlebot3_gazebo not found; install it or set KYOUKA1_ROBOT_SOURCE=bundled')
+
+    if mode == 'tb3':
+        raise RuntimeError('turtlebot3_gazebo model.sdf not found; install it or set KYOUKA1_ROBOT_SOURCE=bundled')
+
+    return bundled_robot_sdf, bundled_models_dir
+
+
+def _resolve_ros_lib_path() -> str:
+    ros_distro = os.environ.get('ROS_DISTRO', 'foxy')
+    return os.path.join('/opt/ros', ros_distro, 'lib')
+
+
 def generate_launch_description():
     pkg_share = get_package_share_directory('kyouka1_nav_rl')
     world_path = os.path.join(pkg_share, 'worlds', 'arena_10x10.world')
-    tb3_share = get_package_share_directory('turtlebot3_gazebo')
-    tb3_models_dir = os.path.join(tb3_share, 'models')
-    robot_sdf = os.path.join(tb3_models_dir, 'turtlebot3_burger', 'model.sdf')
+    robot_sdf, robot_models_dir = _resolve_robot_model(pkg_share)
     env_config = os.path.join(pkg_share, 'config', 'env.yaml')
+    pkg_models_dir = os.path.join(pkg_share, 'models')
+    ros_lib_path = _resolve_ros_lib_path()
 
     gui_arg = DeclareLaunchArgument('gui', default_value='true')
     world_arg = DeclareLaunchArgument('world', default_value=world_path)
@@ -50,7 +79,9 @@ def generate_launch_description():
         [
             EnvironmentVariable('GAZEBO_MODEL_PATH', default_value=''),
             TextSubstitution(text=':'),
-            TextSubstitution(text=tb3_models_dir),
+            TextSubstitution(text=pkg_models_dir),
+            TextSubstitution(text=':'),
+            TextSubstitution(text=robot_models_dir),
         ],
     )
     set_gazebo_plugin_path = SetEnvironmentVariable(
@@ -58,7 +89,7 @@ def generate_launch_description():
         [
             EnvironmentVariable('GAZEBO_PLUGIN_PATH', default_value=''),
             TextSubstitution(text=':'),
-            TextSubstitution(text='/opt/ros/humble/lib'),
+            TextSubstitution(text=ros_lib_path),
         ],
     )
 

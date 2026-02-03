@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="/home/user/kyouka1_ws"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="${KYOUKA1_WS:-$ROOT}"
 TS=$(date +%Y%m%d_%H%M%S)
 BACKUP_DIR="$ROOT/backups/$TS"
 

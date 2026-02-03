@@ -15,6 +15,28 @@ def load_yaml(path: str):
         return yaml.safe_load(f)
 
 
+def resolve_workspace_root() -> str:
+    env_ws = os.environ.get('KYOUKA1_WS')
+    if env_ws:
+        return os.path.abspath(env_ws)
+    return os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+
+
+def resolve_path(path: str, workspace_root: str, config_path: str) -> str:
+    if os.path.isabs(path):
+        return path
+
+    ws_candidate = os.path.abspath(os.path.join(workspace_root, path))
+    if os.path.exists(ws_candidate):
+        return ws_candidate
+
+    config_candidate = os.path.abspath(os.path.join(os.path.dirname(config_path), path))
+    if os.path.exists(config_candidate):
+        return config_candidate
+
+    return ws_candidate
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--config', required=True, help='Path to ppo.yaml')
@@ -24,13 +46,17 @@ def main():
     parser.add_argument('--episodes', type=int, default=None)
     args = parser.parse_args()
 
-    cfg = load_yaml(args.config)
+    config_path = os.path.abspath(args.config)
+    cfg = load_yaml(config_path)
+    workspace_root = resolve_workspace_root()
+
     env_config = cfg.get('env_config')
     if env_config is None:
         raise RuntimeError('env_config missing in ppo.yaml')
+    env_config = resolve_path(str(env_config), workspace_root, config_path)
 
-    outputs_root = cfg.get('outputs_root', os.path.join(os.path.dirname(__file__), '..', 'outputs', 'runs'))
-    outputs_root = os.path.abspath(outputs_root)
+    outputs_root = cfg.get('outputs_root', os.path.join('outputs', 'runs'))
+    outputs_root = resolve_path(str(outputs_root), workspace_root, config_path)
     run_id = args.run_id or str(cfg.get('run_id', time.strftime('run_%Y%m%d_%H%M%S')))
     run_dir = os.path.join(outputs_root, run_id)
     os.makedirs(run_dir, exist_ok=True)

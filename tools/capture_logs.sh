@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="/home/user/kyouka1_ws"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="${KYOUKA1_WS:-$ROOT}"
 TAG="${1:-before}"
 TS=$(date +%Y%m%d_%H%M%S)
 DEST="$ROOT/logs/$TAG/$TS"
 
 mkdir -p "$DEST"
-if [ -d /home/user/.ros/log ]; then
-  cp -a /home/user/.ros/log/* "$DEST" 2>/dev/null || true
+if [ -d "${HOME}/.ros/log" ]; then
+  cp -a "${HOME}/.ros/log/"* "$DEST" 2>/dev/null || true
 fi
 
 if [ -f /tmp/kyouka1_sim.log ]; then

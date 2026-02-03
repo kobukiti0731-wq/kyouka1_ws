@@ -1,59 +1,155 @@
 # kyouka1_ws
 
-ROS2 Humble + Gazebo Classic 11 RL environment for TurtleBot3 Burger-like robot.
+`kyouka1_ws` is an RL navigation workspace targeting:
+- Ubuntu 20.04 (Focal)
+- ROS 2 Foxy
+- Gazebo Classic 11
 
-## Prerequisites
-- ROS2 Humble installed in `/opt/ros/humble`
-- Gazebo Classic 11 + gazebo_ros_pkgs
-- (Optional) TurtleBot3 Gazebo assets
+The repository now supports Foxy-oriented setup/build automation and avoids hard-coded Humble paths.
 
-If TurtleBot3/Gazebo packages are missing, install:
-```
-sudo apt update
-sudo apt install -y ros-humble-gazebo-ros-pkgs ros-humble-gazebo-ros
-sudo apt install -y ros-humble-turtlebot3-gazebo ros-humble-turtlebot3-description
-```
+## One-command bootstrap (system setup + venv + build)
 
-## Build
-```
-cd ~/kyouka1_ws
-source /opt/ros/humble/setup.bash
-colcon build --symlink-install
+```bash
+cd /path/to/kyouka1_ws
+chmod +x tools/*.sh
+./tools/bootstrap_ubuntu20_foxy.sh
 ```
 
-## Setup Python venv
+Optional flags:
+- `--skip-system`: skip apt/rosdep steps
+- `--skip-venv`: skip Python venv setup
+- `--with-lidar`: also run LiDAR hardware/SLAM setup (`tools/setup_lidar_foxy.sh`)
+- Any other args are passed to `colcon build` (e.g. `--packages-select kyouka1_nav_rl`)
+
+## Step-by-step
+
+### 1) System setup (Ubuntu 20.04 + Foxy)
+
+```bash
+cd /path/to/kyouka1_ws
+./tools/setup_ubuntu20_foxy.sh
 ```
-cd ~/kyouka1_ws
+
+This installs:
+- ROS 2 Foxy desktop + Gazebo ROS packages
+- TurtleBot3 Gazebo/description packages (optional at runtime but installed for compatibility)
+- colcon/rosdep and build tools
+- rosdep dependencies for this workspace
+
+### 2) Build workspace
+
+```bash
+cd /path/to/kyouka1_ws
+./tools/build_foxy.sh
+```
+
+### 3) Python venv (for RL scripts)
+
+```bash
+cd /path/to/kyouka1_ws
 ./tools/setup_venv.sh
 ```
 
-## Run Gazebo + Env
+### 4) LiDAR hardware + SLAM extras (real TurtleBot)
+
+```bash
+cd /path/to/kyouka1_ws
+./tools/setup_lidar_foxy.sh
 ```
+
+This configures:
+- LiDAR drivers (`hls_lfcd_lds_driver`, `rplidar_ros`)
+- SLAM packages (`slam_toolbox`, `cartographer`, `turtlebot3_cartographer`)
+- udev rule `/dev/turtlebot_lidar`
+- `dialout` permission setup for your Linux user
+
+## Runtime
+
+### Run Gazebo + environment node
+
+```bash
 ./tools/run_sim.sh
 ```
 
-## Train PPO
-```
-./tools/run_train.sh
+By default, `run_sim.sh` requires the official TurtleBot3 Gazebo model. If you prefer the bundled minimal model:
+
+```bash
+KYOUKA1_ROBOT_SOURCE=bundled ./tools/run_sim.sh
 ```
 
-## TensorBoard
-```
-source ~/kyouka1_ws/.venv/bin/activate
-tensorboard --logdir ~/kyouka1_ws/src/rl/logs
+### Train PPO
+
+```bash
+./tools/run_train.sh run_001
 ```
 
-## Troubleshooting
-- **`/scan` not publishing**: Ensure Gazebo is running and the robot model spawned. Check `ros2 topic list` for `/scan`.
-- **`/cmd_vel` has no effect**: Verify the diff_drive plugin in `models/turtlebot3_burger/model.sdf` and ensure Gazebo Classic is used.
-- **Gazebo services missing**: Check `/gazebo/spawn_entity` and `/gazebo/set_model_state` with `ros2 service list`. If only `/gazebo/spawn_sdf_model` exists, it is supported automatically.
+### Evaluate
+
+```bash
+source .venv/bin/activate
+python3 src/rl/eval.py --config src/rl/configs/ppo.yaml --run_id run_001 --seed 0
+```
+
+### TensorBoard
+
+```bash
+source .venv/bin/activate
+tensorboard --logdir outputs/runs
+```
+
+## TurtleBot3 LiDAR (real robot)
+
+### Terminal 1: Bring up TurtleBot3 base + LiDAR (OpenCR + LDS)
+
+```bash
+./tools/run_tb3_robot.sh --model burger --usb-port /dev/ttyACM0
+```
+
+### Terminal 2: Verify LiDAR data
+
+```bash
+./tools/check_lidar.sh --topic /scan
+```
+
+### LiDAR-only mode (without full TurtleBot3 bringup)
+
+```bash
+./tools/run_lidar.sh --driver hlds --port /dev/turtlebot_lidar
+# or
+./tools/run_lidar.sh --driver rplidar --port /dev/turtlebot_lidar --baud 115200
+```
+
+## SLAM integration
+
+### slam_toolbox (recommended)
+
+Real robot:
+
+```bash
+./tools/run_slam.sh --backend slam_toolbox
+```
+
+Simulation (with `./tools/run_sim.sh` already running):
+
+```bash
+./tools/run_slam.sh --backend slam_toolbox --sim
+```
+
+### Cartographer
+
+```bash
+./tools/run_slam.sh --backend cartographer
+```
+
+### Save map
+
+```bash
+./tools/save_map.sh outputs/maps/my_map
+```
 
 ## Notes
-- The environment uses a minimal TurtleBot3 Burger-like SDF model bundled in this repo. If you have `turtlebot3_gazebo` installed, you can switch to those assets by editing `launch/sim.launch.py`.
-- Services:
-  - `/kyouka1_env/reset_episode`
-  - `/kyouka1_env/get_observation`
-  - `/kyouka1_env/get_status`
-# disable1
-# PPO1
-# PPO1
+
+- Scripts default to `ROS_DISTRO=foxy`, but you can override via environment variables.
+- Workspace path is auto-detected; hard-coded `/home/user/kyouka1_ws` is no longer required.
+- Robot model loading falls back to bundled assets when `turtlebot3_gazebo` is unavailable.
+- Gazebo API calls support both namespaced and non-namespaced service names.

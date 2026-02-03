@@ -1,5 +1,5 @@
 # PointNav default config
-output_root: /home/user/kyouka1_ws/outputs/runs
+output_root: outputs/runs
 run_id: default
 seed: 0
 

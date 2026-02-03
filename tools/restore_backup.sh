@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="/home/user/kyouka1_ws"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ROOT="${KYOUKA1_WS:-$ROOT}"
 BACKUP_DIR="${1:-}"
 if [ -z "$BACKUP_DIR" ]; then
   if [ -f "$ROOT/backups/latest" ]; then
